@@ -1,0 +1,17 @@
+# Gradle / build
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.launch
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local compile-only jars (not distributed; add your own if needed)
+libs/*.jar

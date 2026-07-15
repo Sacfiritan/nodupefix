@@ -1,0 +1,43 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+issueTrackerURL = "https://minecube.kz"
+
+[[mods]]
+modId = "nodupefix"
+version = "2.0.0"
+displayName = "MineCube NoDupeFix"
+authors = "MineCube.kz"
+description = '''
+Общий фикс дюпа при сборке блоков в контрапшены физ-модов (Sable / Aeronautics /
+simulated:physics_assembler — все идут через Sable.SubLevelAssemblyHelper.moveBlocks).
+Пока идёт moveBlocks, гасим любой выброс ItemEntity в мир (дроп при удалении
+оригинала). Копия уже в контрапшене — дропать нечего. Ловит содержимое любого блока
+любого мода независимо от типа хранилища: предметы, монеты Numismatics, и т.д.
+'''
+
+[[mixins]]
+config = "nodupefix.mixins.json"
+
+# Sable — общий движок сборки (Aeronautics/simulated используют его). Опционально:
+# миксин на его класс применяется только если он загружен (NoDupeFixMixinPlugin).
+[[dependencies.nodupefix]]
+modId = "sable"
+type = "optional"
+ordering = "AFTER"
+side = "BOTH"
+versionRange = "[0,)"
+
+[[dependencies.nodupefix]]
+modId = "neoforge"
+type = "required"
+ordering = "NONE"
+side = "BOTH"
+versionRange = "[21.1.0,)"
+
+[[dependencies.nodupefix]]
+modId = "minecraft"
+type = "required"
+ordering = "NONE"
+side = "BOTH"
+versionRange = "[1.21.1,1.22)"

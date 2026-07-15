@@ -1,0 +1,43 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = '2.0.0'
+group = 'kz.minecube.nodupefix'
+
+base {
+    archivesName = 'nodupefix'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.neoforged.net/releases' }
+}
+
+neoForge {
+    version = "${neo_version}"
+
+    runs {
+        server {
+            server()
+        }
+    }
+
+    mods {
+        nodupefix {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // Только аннотации Mixin. Sable-класс таргетится строкой (targets=), ItemEntity/
+    // ServerLevel — ванильные (из neoforge), поэтому чужие jar в classpath не нужны.
+    compileOnly "org.spongepowered:mixin:0.8.5"
+}

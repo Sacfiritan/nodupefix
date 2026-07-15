@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "kz.minecube.nodupefix.mixin",
+  "plugin": "kz.minecube.nodupefix.NoDupeFixMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "nodupefix.refmap.json",
+  "mixins": [
+    "ServerLevelMixin",
+    "SubLevelAssemblyHelperMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
