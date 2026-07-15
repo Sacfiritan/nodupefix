@@ -3,6 +3,21 @@
 Server-side NeoForge 1.21.1 mod. Fixes item/coin/etc. duplication when blocks are
 assembled into physics contraptions.
 
+## Install
+
+1. Download `nodupefix-<ver>.jar` from [Releases](https://github.com/Sacfiritan/nodupefix/releases).
+2. Drop it into `mods/` — on the **server** (or your single-player instance).
+3. Requires **NeoForge 1.21.1** and a Sable-based physics mod (Sable / Create
+   Aeronautics / simulated). Without one it loads harmlessly and does nothing.
+
+Clients don't need it, but it's harmless if present.
+
+## Credits
+
+Researched, written, built and published entirely with **Claude Code** (Anthropic) —
+mixin design, bytecode analysis of Create/Sable/Numismatics, and the general
+drop-suppression approach.
+
 ## Mechanism
 
 All physics assemblers in this pack funnel through one method:
